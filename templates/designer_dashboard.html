@@ -1,0 +1,20 @@
+<section class="wrap designer-dashboard">
+  <div class="bar">
+    <div>
+      <p class="eyebrow">Đăng nhập: {{login_name}}</p><h1>Danh sách yêu cầu</h1>
+      <p class="muted">{{workflow_help}}</p>
+    </div>
+    <div class="dash-actions">
+      {{create_order_link}}
+      <a class="ny-btn ny-ghost" href="/choose-template" target="_blank">Xem mẫu</a>
+      {{admin_link}}
+      {{bellHtml}}
+      <form method="post" action="/logout"><button class="ny-btn ny-ghost">Đăng xuất</button></form>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Mã đơn</th><th>Cặp đôi</th><th>Zalo</th><th>Mẫu</th><th>Trạng thái đơn</th><th>Công việc</th><th>Ảnh</th><th>Thao tác</th></tr></thead>
+    <tbody>{{rows}}</tbody>
+  </table>
+</section>
+<script src="/static/js/designer-dashboard.js" defer></script>

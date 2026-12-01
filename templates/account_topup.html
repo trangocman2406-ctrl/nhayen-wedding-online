@@ -1,0 +1,62 @@
+<section class="wrap account-page narrow-account">
+  <p><a href="/account">← Quay lại tài khoản</a></p>
+  <div class="card-heading"><div><p class="eyebrow">Ví khách hàng</p><h1>Nạp tiền qua MB Bank</h1></div><div class="mini-balance"><span>Số dư</span><b>{{balance}}</b></div></div>
+  <p class="success message-slot">{{message}}</p><p class="error message-slot">{{error}}</p>
+  <div class="topup-layout">
+    <article class="account-card bank-card">
+      <h2>Quét QR chuyển khoản đúng số tiền</h2>
+      <p class="muted">Nhập số tiền ở biểu mẫu bên cạnh, QR sẽ tự cập nhật chính xác số đồng vừa nhập (ví dụ 100 → 100đ, không tự nhân lên).</p>
+      <div class="payment-qr-box"><img id="paymentQrImage" alt="QR VietQR MB Bank tự động điền số tiền và nội dung chuyển khoản" width="300" height="355" loading="eager"><p id="paymentQrStatus" class="muted">Đang tạo QR chuyển khoản…</p></div>
+      <dl class="profile-list">
+        <div><dt>Ngân hàng</dt><dd>{{bank_name}}</dd></div>
+        <div><dt>Số tài khoản</dt><dd class="copy-value"><strong id="paymentAccountNo">{{account_number}}</strong> <button type="button" class="ny-btn ny-small ny-ghost" data-copy-target="paymentAccountNo">Sao chép</button></dd></div>
+        <div><dt>Chủ tài khoản</dt><dd>{{account_holder}}</dd></div>
+        <div><dt>Số tiền sẽ chuyển</dt><dd><b id="paymentAmountDisplay">100đ</b></dd></div>
+        <div><dt>Nội dung chuyển khoản</dt><dd class="copy-value"><b id="paymentRefDisplay">{{transfer_content}}</b> <button type="button" class="ny-btn ny-small ny-ghost" data-copy-target="paymentRefDisplay">Sao chép</button></dd></div>
+      </dl>
+      <p class="topup-note">Chỉ chuyển đến tài khoản hiển thị ở trên, giữ nguyên nội dung để Admin đối chiếu. QR được tạo qua VietQR nên cần có Internet để tải ảnh. Kiểm tra tên người nhận trong ứng dụng ngân hàng trước khi xác nhận.</p>
+    </article>
+    <article class="account-card">
+      <h2>Gửi yêu cầu Admin kiểm tra</h2>
+      <form class="form" method="post" action="/account/topup" enctype="multipart/form-data" id="topupForm">
+        <input type="hidden" name="payment_ref" id="paymentRefInput" value="{{payment_ref}}">
+        <label>Số tiền chuyển khoản (VND) *<input id="topupAmount" type="number" name="amount" min="1" max="999999999" step="1" value="100" required></label>
+        <p class="muted">Nhập đúng số tiền thực chuyển, không làm tròn. Ví dụ: nhập 100000 thì QR ghi 100.000đ.</p>
+        <label>Tên người chuyển khoản *<input name="sender_name" required></label>
+        <label>Mã giao dịch / mã tham chiếu do ngân hàng cung cấp<input name="transfer_code" placeholder="Mã ngân hàng (nếu có)"></label>
+        <label>Ảnh biên lai chuyển khoản<input type="file" name="proof" accept="image/*"></label>
+        <label>Ghi chú<textarea name="note" placeholder="Thông tin hỗ trợ đối chiếu"></textarea></label>
+        <button class="ny-btn">Đã chuyển khoản — Gửi yêu cầu duyệt</button>
+      </form>
+      <p class="muted">Gửi yêu cầu không có nghĩa là tiền đã vào ví. Chỉ Admin được phép đối chiếu giao dịch rồi duyệt cộng tiền.</p>
+    </article>
+  </div>
+</section>
+<script>
+(function(){
+  const input=document.getElementById('topupAmount');
+  const image=document.getElementById('paymentQrImage');
+  const status=document.getElementById('paymentQrStatus');
+  const amountDisplay=document.getElementById('paymentAmountDisplay');
+  const ref=document.getElementById('paymentRefInput').value;
+  const bank='{{qr_bank_bin}}';
+  const account='{{account_number}}';
+  const holder='{{account_holder}}';
+  function redraw(){
+    const raw=input.value.trim();
+    const valid=/^[0-9]+$/.test(raw) && Number(raw)>=1 && Number(raw)<=999999999;
+    if(!valid){image.removeAttribute('src');image.hidden=true;status.textContent='Hãy nhập số tiền nguyên dương hợp lệ.';amountDisplay.textContent='—';return;}
+    const value=String(Number(raw));
+    amountDisplay.textContent=Number(value).toLocaleString('vi-VN')+'đ';
+    image.hidden=false;
+    image.src='https://img.vietqr.io/image/'+bank+'-'+account+'-compact2.png?amount='+value+'&addInfo='+encodeURIComponent(ref)+'&accountName='+encodeURIComponent(holder);
+    status.textContent='Nội dung: '+ref+' • Số tiền: '+Number(value).toLocaleString('vi-VN')+'đ';
+  }
+  input.addEventListener('input',redraw); redraw();
+  document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventListener('click',function(){
+    const text=document.getElementById(b.getAttribute('data-copy-target')).textContent.trim();
+    if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(text).then(()=>{b.textContent='Đã sao chép';});}
+    else{const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove();b.textContent='Đã sao chép';}
+  });});
+})();
+</script>

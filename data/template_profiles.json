@@ -1,0 +1,155 @@
+{
+  "mau01": {
+    "name": "Bao Thư Tình Yêu",
+    "price": 399000,
+    "summary": "Xanh mint – kem – hồng, mở bao thư, trái tim và nhiều phần kể chuyện.",
+    "best": "Hợp cặp đôi thích không khí ngọt ngào, nhiều ảnh và màn mở thiệp ấn tượng.",
+    "profile": {
+      "style": "romantic",
+      "color": "pink",
+      "photos": "many-photos",
+      "motif": "hearts",
+      "typography": "script-font",
+      "priority": "envelope",
+      "effects": "strong-effects"
+    },
+    "tags": [
+      "romantic",
+      "soft",
+      "pink",
+      "cream",
+      "sage",
+      "envelope",
+      "hearts",
+      "many-photos",
+      "story",
+      "strong-effects",
+      "script-font",
+      "mixed-font",
+      "family"
+    ]
+  },
+  "mau02": {
+    "name": "Lịch Cưới Hỷ Sắc",
+    "price": 285000,
+    "summary": "Xanh nhạt – kem – đỏ hỷ, lịch cưới rõ và bố cục thông tin gọn.",
+    "best": "Hợp gia đình thích thiệp trang nhã, lịch cưới nổi bật và thông tin dễ đọc.",
+    "profile": {
+      "style": "elegant",
+      "color": "cream",
+      "photos": "few-photos",
+      "motif": "calendar",
+      "typography": "modern-font",
+      "priority": "calendar",
+      "effects": "light-effects"
+    },
+    "tags": [
+      "elegant",
+      "classic",
+      "clean",
+      "cream",
+      "sage",
+      "wine",
+      "red",
+      "calendar",
+      "medium-photos",
+      "light-effects",
+      "serif-font",
+      "modern-font",
+      "minimal-motif",
+      "family"
+    ]
+  },
+  "mau03": {
+    "name": "Thiệp Thư Thanh Lịch",
+    "price": 298000,
+    "summary": "Trắng kem – đỏ rượu – ánh vàng, phong cách stationery, lịch và album masonry.",
+    "best": "Hợp đám cưới thanh lịch, cần cảm giác chỉn chu và vẫn muốn có nhiều ảnh.",
+    "profile": {
+      "style": "elegant",
+      "color": "wine",
+      "photos": "many-photos",
+      "motif": "formal-motif",
+      "typography": "serif-font",
+      "priority": "clean",
+      "effects": "light-effects"
+    },
+    "tags": [
+      "elegant",
+      "luxury",
+      "classic",
+      "cream",
+      "wine",
+      "gold",
+      "envelope",
+      "calendar",
+      "many-photos",
+      "light-effects",
+      "serif-font",
+      "script-font",
+      "formal-motif",
+      "family"
+    ]
+  },
+  "mau04": {
+    "name": "Đỏ Rượu Chuyện Tình",
+    "price": 263000,
+    "summary": "Đỏ rượu – kem – vàng nhạt, ảnh mở đầu lớn, timeline và album sang trọng.",
+    "best": "Hợp đám cưới sang trọng, thích màu đậm và kể hành trình bằng nhiều ảnh.",
+    "profile": {
+      "style": "luxury",
+      "color": "wine",
+      "photos": "many-photos",
+      "motif": "story",
+      "typography": "serif-font",
+      "priority": "story",
+      "effects": "medium-effects"
+    },
+    "tags": [
+      "luxury",
+      "bold",
+      "wine",
+      "red",
+      "cream",
+      "gold",
+      "story",
+      "many-photos",
+      "medium-effects",
+      "formal",
+      "serif-font",
+      "script-font",
+      "formal-motif"
+    ]
+  },
+  "mau05": {
+    "name": "Sage Hồng Hai Nhà",
+    "price": 377000,
+    "summary": "Xanh sage – hồng phấn – kem, ảnh tròn, phần hai nhà, love story và đếm ngược.",
+    "best": "Hợp cặp đôi thích màu dịu, bố cục hai nhà rõ và câu chuyện trẻ trung.",
+    "profile": {
+      "style": "modern",
+      "color": "sage",
+      "photos": "many-photos",
+      "motif": "floral",
+      "typography": "mixed-font",
+      "priority": "family",
+      "effects": "medium-effects"
+    },
+    "tags": [
+      "soft",
+      "modern",
+      "elegant",
+      "pink",
+      "cream",
+      "sage",
+      "family",
+      "story",
+      "many-photos",
+      "medium-effects",
+      "script-font",
+      "serif-font",
+      "mixed-font",
+      "floral"
+    ]
+  }
+}

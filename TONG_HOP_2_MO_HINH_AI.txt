@@ -1,0 +1,19 @@
+BẢN TỔNG HỢP 2 MÔ HÌNH AI – THIỆP CƯỚI NHÀ YẾN
+
+1. AI OPENCV NHẬN DIỆN ẢNH TRONG KHU THIẾT KẾ
+- Hiện rõ khung “AI KIỂM TRA ẢNH — OPENCV”.
+- Chọn tối đa 3 ảnh để kiểm tra.
+- Phân tích kích thước, chiều ảnh, độ nét, độ sáng, nhóm màu.
+- Cảnh báo ảnh mờ, tối, sáng hoặc độ phân giải thấp.
+- Gợi ý vị trí ảnh và mẫu thiệp phù hợp.
+- API: POST /api/ai/analyze-image
+
+2. AI KNN TƯ VẤN MẪU TRONG CHAT
+- Hiện rõ “AI KNN tư vấn mẫu Nhà Yến” ngay khi mở chat.
+- Trạng thái mô hình, 20 hồ sơ huấn luyện và 7 tiêu chí.
+- Xếp hạng đủ 5 mẫu và đề xuất 2 mẫu phù hợp nhất.
+- Hiển thị phần trăm phù hợp và lý do phù hợp.
+- API: POST /api/ai/recommend-template
+- Kiểm tra trạng thái: GET /api/ai/status
+
+Không dùng OpenAI/Gemini API key. Hai mô hình chạy nội bộ trên server.

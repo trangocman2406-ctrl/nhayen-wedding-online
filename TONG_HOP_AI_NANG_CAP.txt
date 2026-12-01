@@ -1,0 +1,27 @@
+BẢN NÂNG CẤP AI NHÀ YẾN
+
+1. OpenCV Image Quality v2
+- Không dùng khuôn mặt.
+- Chấm chất lượng 0–100.
+- Độ nét, sáng, tương phản, nhiễu, vùng cháy sáng/tối.
+- Màu chủ đạo, gợi ý mẫu, gợi ý khung và cắt ảnh.
+- Phát hiện ảnh trùng/gần trùng khi kiểm tra nhiều ảnh.
+
+2. KNN scikit-learn
+- 100 hồ sơ dữ liệu trong JSON.
+- 7 tiêu chí.
+- Xếp hạng 5 mẫu, hiển thị Top 3.
+- Lý do phù hợp và điểm cần cân nhắc.
+- Phần trăm dùng chung một nguồn, không còn lệch giữa thẻ và phần giải thích.
+- Có KNN Python dự phòng.
+
+3. Phản hồi dữ liệu
+- Khách chọn Đúng ý/Chưa đúng ý.
+- Lưu vào data/approved_feedback.json.
+- Chỉ phản hồi được duyệt mới được dùng làm mẫu huấn luyện mới.
+
+4. Công cụ giá nội bộ
+- Tính số lượng, một/hai mặt, bản đồ, giấy 230gsm, ép kim/dập nổi,
+  số khuôn, phí thiết kế và giao hàng qua /api/ai/calculate-price.
+
+Không dùng OpenAI/Gemini/Claude API và không cần API key.

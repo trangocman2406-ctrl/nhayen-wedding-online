@@ -1,0 +1,38 @@
+BÁO CÁO NÂNG CẤP THIỆP CƯỚI NHÀ YẾN — 11/11/2026
+
+1. Bản ZIP mới nằm trong thư mục RIÊNG: THIEPCUOINHAYEN_NANG_CAP_20261111
+2. Cơ sở dữ liệu gốc database/database.sqlite: giữ nguyên 100% byte (mở app sẽ tự bổ sung cột/bảng)
+3. Ảnh, nhạc, mẫu template, file dữ liệu AI gốc: giữ nguyên nếu không thuộc danh sách file cần cập nhật
+4. Bỏ khỏi ZIP duy nhất các file __pycache__/*.pyc cũ (mã bytecode được Python tạo lại tự động)
+5. Không xóa bất kỳ file mã nguồn .py/.js/.css/.html cũ nào.
+6. QR MB Bank 0364778330002 / TRAN NGOC MAN: tự đổi theo số VND nhập; số tiền giữ nguyên.
+7. Ví: chờ Admin duyệt và xác minh mã giao dịch trên sao kê, không tự cộng.
+8. Nhân viên: Admin tạo tài khoản, khóa/mở khóa/đổi mật khẩu, giao đơn; Designer chỉ xem/chỉnh đơn được giao.
+9. Thiết kế: nhân viên gửi duyệt, Admin duyệt hoặc yêu cầu sửa, lịch sử công việc/mã đơn được lưu.
+10. Kiểm thử: Python compileall, HTTP quyền hạn, dữ liệu SQLite, kiểm tra giao dịch 100đ, trùng giao dịch, khóa session, QR JS qua Node. Đạt.
+
+GHI CHÚ: Chưa tích hợp kết nối sao kê tự động MB Bank. Duyệt chuyển khoản bắt buộc đối chiếu thủ công.
+
+Số file gốc giữ nguyên byte: 172
+Số file gốc cần cập nhật: 14
+Số file mới bổ sung: 2
+
+FILE CŨ ĐƯỢC CẬP NHẬT:
+app.py
+config.py
+CHAY_NGAY.bat
+models.py
+README.md
+routes/accounts.py
+routes/admin.py
+routes/designer.py
+static/css/base.css
+templates/account_dashboard.html
+templates/account_topup.html
+templates/admin_dashboard.html
+templates/designer_dashboard.html
+templates/designer_detail.html
+
+FILE MỚI:
+HUONG_DAN_NANG_CAP_MB_DESIGNER_ADMIN.md
+BAO_CAO_KIEM_TRA_20261111.txt

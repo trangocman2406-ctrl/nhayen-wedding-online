@@ -1,0 +1,48 @@
+<section class="wrap admin-page">
+  <div class="bar admin-heading">
+    <div><p class="eyebrow">Khu quản trị</p><h1>Quản lý tài khoản & nạp tiền</h1><p class="muted">Xin chào {{admin_name}}. Mọi lần duyệt đều được ghi vào lịch sử ví. Để duyệt tiền, đối chiếu sao kê MB Bank theo số tiền và nội dung chuyển khoản, rồi nhập mã giao dịch thực tế; hệ thống chặn duyệt trùng mã.</p></div>
+    <div class="dash-actions"><a class="ny-btn ny-ghost" href="/designer">Mở khu thiết kế</a><form method="post" action="/logout"><button class="ny-btn ny-ghost">Đăng xuất</button></form></div>
+  </div>
+  <p class="success message-slot">{{message}}</p><p class="error message-slot">{{error}}</p>
+  <div class="dash-actions admin-quick-nav"><a class="ny-btn ny-ghost ny-small" href="#topups">Duyệt chuyển khoản</a><a class="ny-btn ny-ghost ny-small" href="#staff">Nhân viên</a><a class="ny-btn ny-ghost ny-small" href="#assignments">Giao &amp; duyệt đơn</a><a class="ny-btn ny-ghost ny-small" href="#admin-security">Bảo mật Admin</a></div>
+  <div class="admin-stats">
+    <article><span>Yêu cầu chờ duyệt</span><strong>{{pending_count}}</strong></article>
+    <article><span>Tài khoản khách</span><strong>{{customer_count}}</strong></article>
+    <article><span>Tổng số dư khách</span><strong>{{total_balance}}</strong></article>
+  </div>
+  <section class="account-card table-card" id="staff">
+    <h2>Tài khoản Designer ({{staff_count}})</h2>
+    <p class="muted">Chỉ Admin tạo nhân viên. Nhân viên chỉ xem và sửa đơn được giao, không được duyệt tiền, xuất link, xóa đơn hay tạo Mẫu chính.</p>
+    <form class="form staff-add-form" method="post" action="/admin/staff/create">
+      <label>Họ tên nhân viên<input name="full_name" required minlength="2" placeholder="Nguyễn Văn A"></label>
+      <label>Tài khoản đăng nhập<input name="username" required minlength="3" placeholder="nhanvien01"></label>
+      <label>Mật khẩu (ít nhất 8 ký tự)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+      <button class="ny-btn" type="submit">+ Tạo tài khoản Designer</button>
+    </form>
+    <div class="table-scroll"><table><thead><tr><th>Nhân viên</th><th>Đã giao</th><th>Đang làm</th><th>Chờ duyệt</th><th>Đã duyệt</th><th>Mã đơn, mẫu và trạng thái</th><th>Quản lý</th></tr></thead><tbody>{{staff_rows}}</tbody></table></div>
+  </section>
+  <section class="account-card table-card" id="assignments">
+    <h2>Phân công &amp; duyệt thiết kế · {{work_pending_count}} đơn chờ</h2>
+    <p class="muted">Chọn Designer và bấm giao đơn. Nhân viên xem đơn được giao tại /designer, hoàn thành sẽ gửi Admin duyệt.</p>
+    <div class="table-scroll"><table><thead><tr><th>Mã đơn / Khách</th><th>Mẫu</th><th>Nhân viên</th><th>Tình trạng</th><th>Phân công</th><th>Duyệt / yêu cầu sửa</th></tr></thead><tbody>{{work_rows}}</tbody></table></div>
+  </section>
+  <section class="account-card table-card" id="admin-security">
+    <h2>Bảo mật tài khoản Admin</h2>
+    <p class="muted">Web cũ có tài khoản quản trị mặc định. Trước khi đưa lên Internet, mỗi Admin phải đổi mật khẩu riêng. Thay đổi sẽ đăng xuất các phiên cũ.</p>
+    <form class="form staff-add-form" method="post" action="/admin/change-password">
+      <label>Mật khẩu đang dùng<input type="password" name="old_password" required autocomplete="current-password"></label>
+      <label>Mật khẩu mới (ít nhất 10 ký tự)<input type="password" name="new_password" minlength="10" required autocomplete="new-password"></label>
+      <label>Nhập lại mật khẩu mới<input type="password" name="confirm_password" minlength="10" required autocomplete="new-password"></label>
+      <button class="ny-btn" type="submit">Đổi mật khẩu Admin</button>
+    </form>
+  </section>
+  <section class="account-card table-card" id="topups">
+    <h2>Yêu cầu nạp tiền</h2>
+    <div class="table-scroll"><table><thead><tr><th>Ngày gửi</th><th>Khách hàng</th><th>Số tiền</th><th>Người chuyển</th><th>Mã giao dịch</th><th>Biên lai</th><th>Duyệt</th></tr></thead><tbody>{{topup_rows}}</tbody></table></div>
+  </section>
+  <section class="account-card table-card">
+    <h2>Danh sách tài khoản khách</h2>
+    <p class="muted">Admin có thể cộng hoặc trừ thủ công. Nhập số dương để cộng, số âm để trừ.</p>
+    <div class="table-scroll"><table><thead><tr><th>Khách hàng</th><th>Liên hệ</th><th>Địa chỉ đầy đủ</th><th>Số dư</th><th>Đơn</th><th>Chờ duyệt</th><th>Điều chỉnh</th></tr></thead><tbody>{{customer_rows}}</tbody></table></div>
+  </section>
+</section>
